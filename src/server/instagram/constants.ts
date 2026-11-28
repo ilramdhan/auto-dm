@@ -20,6 +20,16 @@ export const IG_LONG_TOKEN_URL = `${GRAPH_HOST}/access_token`;
 /** Long-lived token refresh (token must be >= 24h old and not expired). */
 export const IG_REFRESH_TOKEN_URL = `${GRAPH_HOST}/refresh_access_token`;
 
+/* Unified login (Facebook Login for Business), see `login-mode.ts`. */
+export const FB_GRAPH_HOST = "https://graph.facebook.com";
+export const FB_GRAPH_BASE_URL = `${FB_GRAPH_HOST}/${GRAPH_API_VERSION}`;
+/** Login dialog; scopes come from the configuration (`config_id`), not a `scope` parameter. */
+export const FB_AUTHORIZE_URL = `https://www.facebook.com/${GRAPH_API_VERSION}/dialog/oauth`;
+/** Code -> access token exchange. */
+export const FB_TOKEN_URL = `${FB_GRAPH_BASE_URL}/oauth/access_token`;
+/** Token introspection; `granular_scopes[].target_ids` lists the granted Instagram account. */
+export const FB_DEBUG_TOKEN_URL = `${FB_GRAPH_BASE_URL}/debug_token`;
+
 export const IG_SCOPES = [
   "instagram_business_basic",
   "instagram_business_manage_comments",

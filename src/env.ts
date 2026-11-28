@@ -20,6 +20,10 @@ const schema = z.object({
   /** Vercel sends `Authorization: Bearer $CRON_SECRET` to cron routes when set. */
   CRON_SECRET: z.string().min(16).optional(),
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
+  /** Facebook Login for Business configuration id; switches to Unified login (see instagram/login-mode.ts). */
+  META_LOGIN_CONFIG_ID: z.string().regex(/^\d+$/, "META_LOGIN_CONFIG_ID must be numeric").optional(),
+  /** Unified login only: Instagram account id, if it can't be read from the token. */
+  INSTAGRAM_ACCOUNT_ID: z.string().regex(/^\d+$/, "INSTAGRAM_ACCOUNT_ID must be numeric").optional(),
 });
 
 export type Env = z.infer<typeof schema>;
