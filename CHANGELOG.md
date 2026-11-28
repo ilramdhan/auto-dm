@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Features
+
+* **instagram:** support Meta's Unified login (Facebook Login for Business with a configuration id) for Meta apps created in 2026, which no longer offer Instagram Login. Set `META_LOGIN_CONFIG_ID`; Graph calls then go to `graph.facebook.com` using the Instagram account id, and the daily token refresh is skipped for the non-expiring system-user token. See `docs/meta-setup.md`.
+
 ## [0.8.2](https://github.com/ilramdhan/auto-dm/compare/v0.8.1...v0.8.2) (2026-10-25)
 
 

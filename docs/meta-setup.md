@@ -9,6 +9,24 @@ so you stay in full control of your data.
 > **⚠ verify** come from search snippets or third parties. Meta changes its dashboard often; if a
 > label differs slightly, look for the closest match and please [open an issue](https://github.com/ilramdhan/auto-dm/issues).
 
+## New Meta apps: Unified login
+
+Meta apps created in 2026 show _"API setup with Instagram login is not available for newer apps"_
+and offer **API setup with Unified login** instead. AutoDM supports this mode:
+
+1. In **API setup with Unified login → 1. Configure your app**, create a configuration (it asks for a
+   business portfolio and your Instagram account), and register the redirect URL
+   `{APP_URL}/api/instagram/oauth/callback`.
+2. Add the environment variable `META_LOGIN_CONFIG_ID` = the **Configuration ID** shown there, and
+   redeploy. Optional: `INSTAGRAM_ACCOUNT_ID` = your Instagram account id (shown under the username
+   in "Generate access tokens"), used if Connect can't detect it.
+3. In **Settings → Instagram**, enter the **App ID** and **App Secret** from **App settings → Basic**
+   (in this mode there is no separate Instagram app id). Then **Connect Instagram** as usual.
+4. Webhooks (Part 7) and Live mode (Part 8) work the same way. The token never expires, so the
+   daily cron only purges old records.
+
+Parts 3, 4 and 6 below describe the older Instagram Login screens.
+
 ## What you need first
 
 - An **Instagram Professional account** (Business or Creator). Switch in the Instagram app:

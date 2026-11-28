@@ -143,7 +143,7 @@ export const resubscribeWebhooksAction = authedAction(
     if (!account || !account.accessTokenEnc) {
       throw new AppError("NOT_CONFIGURED", "Connect an Instagram account first.");
     }
-    const status = await subscribeAndRecord(getAccessToken(account), "manual");
+    const status = await subscribeAndRecord(getAccessToken(account), "manual", account.igUserId);
     revalidatePath("/settings");
     if (!status.ok) {
       return fail(
