@@ -1,5 +1,6 @@
 import "server-only";
 import { logger } from "@/server/log";
+import { DB_QUERY_TIMEOUT_CODE } from "./query-timeout";
 
 /**
  * Connection-level failures: the query never reached the database (or the socket died before an
@@ -9,6 +10,8 @@ import { logger } from "@/server/log";
  * frozen; the first query after a cold/idle period then fails with `CONNECTION_CLOSED`/`ECONNRESET`.
  */
 const TRANSIENT_CODES = new Set([
+  // A silently dead socket stopped answering (client-side time limit, see ./query-timeout.ts)
+  DB_QUERY_TIMEOUT_CODE,
   // postgres.js
   "CONNECTION_CLOSED",
   "CONNECTION_ENDED",

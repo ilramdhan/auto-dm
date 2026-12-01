@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Bug Fixes
+
+* **db:** pages no longer hang until the platform timeout (300 s on Vercel) when a pooled database socket died silently while the instance was frozen. Every query now has a 10 s client-side limit (20 s per transaction); on a timeout the pool is replaced and reads are retried once on a fresh connection.
+
 ### Features
 
 * **instagram:** support Meta's Unified login (Facebook Login for Business with a configuration id) for Meta apps created in 2026, which no longer offer Instagram Login. Set `META_LOGIN_CONFIG_ID`; Graph calls then go to `graph.facebook.com` using the Instagram account id, and the daily token refresh is skipped for the non-expiring system-user token. See `docs/meta-setup.md`.
